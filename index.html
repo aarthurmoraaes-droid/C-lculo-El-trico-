@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Planilha Elétrica Profissional</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#000;
+color:white;
+text-align:center;
+}
+
+h1{
+color:yellow;
+}
+
+table{
+width:95%;
+margin:auto;
+border-collapse:collapse;
+background:#111;
+}
+
+th{
+background:red;
+color:white;
+padding:10px;
+}
+
+td{
+border:1px solid yellow;
+padding:8px;
+}
+
+input{
+width:90px;
+padding:5px;
+text-align:center;
+}
+
+button{
+padding:10px;
+margin:5px;
+border:none;
+font-weight:bold;
+cursor:pointer;
+}
+
+.add{
+background:yellow;
+color:black;
+}
+
+.delete{
+background:red;
+color:white;
+}
+
+.calc{
+background:yellow;
+color:black;
+}
+
+.resultado{
+color:yellow;
+font-weight:bold;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>⚡ Planilha de Cálculo Elétrico</h1>
+<p>Baseado na NBR 5410</p>
+
+<table id="tabela">
+
+<tr>
+
+<th>Circuito</th>
+<th>Potência (W)</th>
+<th>Tensão (V)</th>
+<th>Corrente (A)</th>
+<th>Cabo</th>
+<th>Disjuntor</th>
+<th>Excluir</th>
+
+</tr>
+
+<tr>
+
+<td><input placeholder="Ex: Iluminação"></td>
+<td><input class="potencia"></td>
+<td><input class="tensao" value="127"></td>
+<td class="resultado corrente"></td>
+<td class="resultado cabo"></td>
+<td class="resultado disjuntor"></td>
+<td><button class="delete" onclick="removerLinha(this)">X</button></td>
+
+</tr>
+
+</table>
+
+<br>
+
+<button class="add" onclick="adicionarLinha()">➕ Adicionar Circuito</button>
+<button class="calc" onclick="calcular()">⚡ Calcular</button>
+
+<script>
+
+function adicionarLinha(){
+
+let tabela = document.getElementById("tabela")
+
+let linha = tabela.insertRow()
+
+linha.innerHTML = `
+
+<td><input placeholder="Circuito"></td>
+<td><input class="potencia"></td>
+<td><input class="tensao" value="127"></td>
+<td class="resultado corrente"></td>
+<td class="resultado cabo"></td>
+<td class="resultado disjuntor"></td>
+<td><button class="delete" onclick="removerLinha(this)">X</button></td>
+
+`
+
+}
+
+function removerLinha(btn){
+
+let linha = btn.parentNode.parentNode
+linha.remove()
+
+}
+
+function cabo(c){
+
+if(c <= 10) return "1.5 mm²"
+if(c <= 21) return "2.5 mm²"
+if(c <= 28) return "4 mm²"
+if(c <= 36) return "6 mm²"
+if(c <= 50) return "10 mm²"
+return "Verificar"
+
+}
+
+function disjuntor(c){
+
+if(c <= 10) return "10A"
+if(c <= 16) return "16A"
+if(c <= 20) return "20A"
+if(c <= 32) return "32A"
+if(c <= 40) return "40A"
+return "Especial"
+
+}
+
+function calcular(){
+
+let linhas = document.querySelectorAll("#tabela tr")
+
+linhas.forEach((linha,i)=>{
+
+if(i==0) return
+
+let p = linha.querySelector(".potencia").value
+let v = linha.querySelector(".tensao").value
+
+if(p=="" || v=="") return
+
+let corrente = p/v
+
+linha.querySelector(".corrente").innerText = corrente.toFixed(2)+" A"
+
+linha.querySelector(".cabo").innerText = cabo(corrente)
+
+linha.querySelector(".disjuntor").innerText = disjuntor(corrente)
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
